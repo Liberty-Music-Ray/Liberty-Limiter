@@ -20,6 +20,8 @@ cmake --build build --config Release --target LibertyLimiter
 
 The first run downloads the Steinberg VST3 SDK (pinned to v3.8.1 build 84). When the build finishes, the SDK's validator runs automatically and the build fails if any validator test fails. The result is `build\VST3\Release\LibertyLimiter.vst3`.
 
+**If the build stops with "Filename too long":** the SDK download has some very deep folders, and Windows refuses paths over about 260 characters. This happens when the project sits deep inside a long folder path (OneDrive, Desktop and the like). Put the project in a short folder such as `C:\LL` and build there. Turning on long paths in git also helps: `git config --global core.longpaths true`.
+
 To build offline, download the SDK yourself and add `-DFETCHCONTENT_SOURCE_DIR_VST3SDK=C:/path/to/vst3sdk` to the first cmake command.
 
 `scripts\build_vst.ps1` does the build and copies the result into the `VST` folder next to `repo`:
