@@ -10,7 +10,7 @@ static const Steinberg::FUID kProcessorUID (0x4C494245, 0x52545945, 0x51000002, 
 static const Steinberg::FUID kControllerUID (0x4C494245, 0x52545945, 0x51000002, 0x434F4E54);
 
 constexpr const char* kPluginName = "Liberty Limiter";
-constexpr const char* kPluginVersion = "0.2.1";
+constexpr const char* kPluginVersion = "0.3.0";
 constexpr const char* kInstanceMessage = "LibertyLimiterInstance";
 
 // Saved-state header. Parameters are stored as (id, normalised value) pairs, so a later

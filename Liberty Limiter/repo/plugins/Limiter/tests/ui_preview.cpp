@@ -181,8 +181,16 @@ int main (int argc, char** argv)
     check (std::fabs (plainOf (lim::pSqueeze) - 0.35) < 1e-6, "double-click resets the Squeeze knob");
     // 6. colour type buttons
     paint2();
-    ui.mouseDown (424 + 10 + 74 + 35, 470 + 38 + 34 + 14, false, false, false);
-    check (plainOf (lim::pColorType) > 2.5, "colour type chip selects Fold");
+    ui.mouseDown (424 + 10 + 100 + 48, 470 + 36 + 30 + 13, false, false, false);
+    check ((int) (plainOf (lim::pColorType) + 0.5) == 3, "colour type chip selects Fold");
+    paint2();
+    ui.mouseDown (424 + 10 + 48, 470 + 36 + 60 + 13, false, false, false);
+    check ((int) (plainOf (lim::pColorType) + 0.5) == 4, "colour type chip selects Crystalize");
+    paint2();
+    ui.mouseDown (424 + 10 + 100 + 48, 470 + 36 + 60 + 13, false, false, false);
+    check ((int) (plainOf (lim::pColorType) + 0.5) == 5, "colour type chip selects Ripple");
+    paint2();
+    ui.mouseDown (424 + 10 + 100 + 48, 470 + 36 + 30 + 13, false, false, false);
     // 7. mode switch and a toggle chip
     paint2();
     ui.mouseDown (16 + 274 + 90, 470 + 32 + 13, false, false, false);

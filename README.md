@@ -8,7 +8,7 @@ A free limiter plugin (VST3, Windows) made for bass music: an optical-style sque
 
 ![Liberty Limiter window](images/liberty-limiter-window.png)
 
-**[Download Liberty Limiter 0.2.1 (Windows VST3, zip)](https://github.com/Liberty-Music-Ray/Liberty-Limiter/raw/main/LibertyLimiter-0.2.1-Windows-VST3.zip)**: unzip it and follow `INSTALL.txt` inside.
+**[Download Liberty Limiter 0.3.0 (Windows VST3, zip)](https://github.com/Liberty-Music-Ray/Liberty-Limiter/raw/main/LibertyLimiter-0.3.0-Windows-VST3.zip)**: unzip it and follow `INSTALL.txt` inside.
 
 Music, presets and more from Liberty Music Ray: <https://hyperfollow.com/LibertyMusicRay>
 
@@ -37,11 +37,11 @@ New to it? Read the [Quick Guide](Liberty%20Limiter/repo/docs/QUICK_GUIDE.md). I
 - **Optical squeeze** limiter with Compress (3:1) and Limit (10:1) modes, into a look-ahead **true-peak ceiling**.
 - **Multiband:** four bands (split at 50, 100 and 250 Hz by default) with their own Squeeze. Drag the split lines right in the graph.
 - **Sidechain duck:** let the kick (or any track or group) pull chosen bands down. Key filters, Key Listen, and a look-ahead option. Duck only the highs for riddim and brostep crossover moves.
-- **Color:** Tube, Tape, Transformer and Fold, oversampled up to 8x.
+- **Color:** Tube, Tape, Transformer and Fold distortion, plus **Crystalize** (metallic shimmer) and **Ripple** (bass body spread around the stereo field, sub kept mono). Oversampled up to 8x.
 - **Auto Gain** for fair on/off comparison, **Delta** to hear what is being removed.
 - Two spectrum analyzers at once (input magenta, output cyan), a level history graph, gain reduction per band.
 - Peak, true peak and LUFS (momentary, short-term, integrated) meters.
-- 14 factory presets ([list](Liberty%20Limiter/repo/docs/PRESETS.md)), your own saved presets, A/B compare, undo/redo and a History slider.
+- 16 factory presets ([list](Liberty%20Limiter/repo/docs/PRESETS.md)), your own saved presets, A/B compare, undo/redo and a History slider.
 
 ## Where it works
 

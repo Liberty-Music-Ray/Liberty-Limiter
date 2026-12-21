@@ -21,7 +21,7 @@ void Engine::prepare (double sampleRate)
 {
     sr_ = sampleRate;
     for (int b = 0; b < kBands; ++b) for (int c = 0; c < 2; ++c) cell_[b][c].prepare (sr_);
-    for (int c = 0; c < 2; ++c) os_[c].prepare (kChunk);
+    for (int c = 0; c < 2; ++c) { os_[c].prepare (kChunk); color_[c].prepare (sr_ * 8.0); }
     ceil_.prepare (sr_, 1.5);
     kIn_[0].prepare (sr_); kIn_[1].prepare (sr_); kPost_[0].prepare (sr_); kPost_[1].prepare (sr_);
     loud_.prepare (sr_);
@@ -84,7 +84,7 @@ void Engine::applyDerived()
     if (!haveApplied_ || st_.duckKeyLpf != applied_.duckKeyLpf) keyLp_.setCoeffs (Biquad::lowpass (sr_, std::min (st_.duckKeyLpf, sr_ * 0.45)));
     lookSamples_ = lookFor (sr_, st_.duckLook);
     const double rate = sr_ * (1 << stages);
-    for (int c = 0; c < 2; ++c) color_[c].configure (st_.colorType, st_.colorAmt, 1.0, rate);
+    for (int c = 0; c < 2; ++c) color_[c].configure (st_.colorType, st_.colorAmt, 1.0, rate, c);
     applied_ = st_;
     haveApplied_ = true;
 }

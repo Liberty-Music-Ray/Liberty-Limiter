@@ -28,7 +28,11 @@ Turn Multiband on to squeeze four ranges separately: 20-50 Hz, 50-100 Hz, 100-25
 
 ## Color
 
-Pick Tube, Tape, Transformer or Fold, and use Amount to add it. It runs oversampled, so it stays clean. Higher oversampling costs more CPU and adds delay, which your DAW compensates.
+Pick a color and use Amount to add it. It runs oversampled, so it stays clean. Higher oversampling costs more CPU and adds delay, which your DAW compensates.
+
+- **Tube, Tape, Transformer, Fold:** harmonic distortion, from warm to heavy.
+- **Crystalize:** a metallic shimmer. The highs (above about 2.5 kHz) are ring-modulated by a slowly drifting carrier and run through a tiny resonating delay, which gives bell-like, inharmonic sparkle. The lows are left alone, and left and right shimmer slightly differently.
+- **Ripple:** makes the bass fill the room. Everything below about 100 Hz stays identical on both sides (mono-safe). The bass body above it gets extra harmonics and a slowly moving delay that runs opposite on left and right, so the sound seems to roll around you. Ripple is a stereo effect, so check it in mono: the movement shows up as a slow sweeping in the bass body.
 
 ## Duck (sidechain)
 
@@ -56,6 +60,6 @@ Attack, Release and Oversampling are always visible. Press **More** to show Knee
 
 ## Presets
 
-14 factory presets ([list](PRESETS.md)). Save your own with the Save button. A and B hold two settings to compare, and the History slider steps back through your last changes.
+16 factory presets ([list](PRESETS.md)). Save your own with the Save button. A and B hold two settings to compare, and the History slider steps back through your last changes.
 
 VST is a registered trademark of Steinberg Media Technologies GmbH.

@@ -4,6 +4,6 @@ namespace liberty
 {
     const char* sharedVersion()
     {
-        return "0.2.1";
+        return "0.3.0";
     }
 }

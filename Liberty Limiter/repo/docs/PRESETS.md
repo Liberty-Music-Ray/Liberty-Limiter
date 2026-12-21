@@ -1,4 +1,4 @@
-# Factory presets (14)
+# Factory presets (16)
 
 ### Master
 
@@ -16,10 +16,12 @@
 - Kick Ducks Sub
 - Kick Ducks Low End
 - Riddim Highs Duck
+- Wide Bass Room
 
 ### EDM
 
 - Festival Loud
+- Crystal Top
 - Pluck Glue
 
 ### Custom

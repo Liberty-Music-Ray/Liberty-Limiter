@@ -2,7 +2,7 @@
 
 ## How it is built
 
-Signal path: Input gain, then the sidechain duck, then the optical squeeze stage (one band, or four bands split at 50 / 100 / 250 Hz), then colour (Tube, Tape, Transformer, Fold) at 1x/2x/4x/8x oversampling, then Output gain (the makeup), then the true-peak ceiling with look-ahead, Delta, Key Listen and Bypass are applied at the very end.
+Signal path: Input gain, then the sidechain duck, then the optical squeeze stage (one band, or four bands split at 50 / 100 / 250 Hz), then colour (Tube, Tape, Transformer, Fold, Crystalize, Ripple) at 1x/2x/4x/8x oversampling, then Output gain (the makeup), then the true-peak ceiling with look-ahead, Delta, Key Listen and Bypass are applied at the very end.
 
 - Auto Gain makes up only what the squeeze and colour stages take away (it measures loudness after the Input knob), so turning Input up still gets louder. Output stacks on top as an offset.
 - Squeeze is a program-dependent optical-style cell. Compress is 3:1, Limit is 10:1. Squeeze lowers the level, so Output gain brings it back up into the ceiling. Auto Gain matches loudness for fair A/B listening.
@@ -14,8 +14,8 @@ Signal path: Input gain, then the sidechain duck, then the optical squeeze stage
 
 ## What is checked automatically
 
-- Sound engine: 96 offline tests pass. LUFS reads -23.0 for a -23 dBFS 997 Hz sine at 44.1/48/96 kHz. True-peak ceiling holds within 0.02 dB on band-limited material and within 0.7 dB on full-band white noise (a known limit of 8x detection with energy at Nyquist). Latency is exact for 1x/2x/4x/8x. Crossover bands sum flat. All four colour types, delta, bypass, NaN/inf/huge-input robustness, block-size independence, 44.1/96/192 kHz. CPU worst case (4 bands + 8x + colour) about 6-8% of one core.
-- 14 factory presets use valid parameters, give finite audio and stay under their ceiling.
+- Sound engine: 108 offline tests pass. LUFS reads -23.0 for a -23 dBFS 997 Hz sine at 44.1/48/96 kHz. True-peak ceiling holds within 0.02 dB on band-limited material and within 0.7 dB on full-band white noise (a known limit of 8x detection with energy at Nyquist). Latency is exact for 1x/2x/4x/8x. Crossover bands sum flat. All six colour types, delta, bypass, NaN/inf/huge-input robustness, block-size independence, 44.1/96/192 kHz. CPU worst case (4 bands + 8x + colour) about 6-8% of one core.
+- 16 factory presets use valid parameters, give finite audio and stay under their ceiling.
 - Plugin wrapper: built on Linux and passed the SDK validator (47 tests, 0 failures).
 - Window: drawn to PNG with a development-only backend and exercised there (split-line drag, no crossing, knobs, chips, typed entry, presets, history slider, A/B names). The Windows Direct2D window is checked by hand on Windows.
 - Parameter budget: far under Live's 128-lane limit.

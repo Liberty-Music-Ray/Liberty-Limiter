@@ -87,6 +87,8 @@ const std::vector<Preset>& factoryPresets()
         r.push_back (Builder ("Dubstep", "Kick Ducks Low End").squeeze (0.35).bands (0.35, 0.35, 0.3, 0.2).duck (7, -30, 0b0111, 1.0, 120, 15).keyFilter (20, 250).ceiling (-0.3).done());
         r.push_back (Builder ("Dubstep", "Riddim Highs Duck").squeeze (0.4).bands (0.4, 0.4, 0.4, 0.4).duck (6, -32, 0b1000, 1.5, 90, 10).keyFilter (80, 8000).ceiling (-0.3).done());
         // ---- EDM -------------------------------------------------------------------------
+        r.push_back (Builder ("Dubstep", "Wide Bass Room").squeeze (0.4).timing (8, 0.8, 10).color (5, 0.6).ceiling (-0.3).autoGain().done());
+        r.push_back (Builder ("EDM", "Crystal Top").squeeze (0.35).timing (5, 0.6, 10).color (4, 0.5).ceiling (-0.3).autoGain().done());
         r.push_back (Builder ("EDM", "Festival Loud").squeeze (0.65, 1).timing (3, 0.7, 6).color (1, 0.2).ceiling (-0.3, 60).makeup (12).done());
         r.push_back (Builder ("EDM", "Pluck Glue").squeeze (0.4).timing (5, 0.6, 10).color (0, 0.15).ceiling (-0.3).done());
         return r;

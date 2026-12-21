@@ -325,10 +325,52 @@ int main()
             std::snprintf (t, sizeof t, "color %d: stays finite and adds harmonics", type);
             check (finiteAll && thd > 0.05, t, thd);
         }
-        Settings off = neutral(); off.colorType = 3; off.colorAmt = 0; off.oversample = 2; off.ceilingDb = 0;
-        Run o = runEngine (off, sig, sig, sr), ref = runEngine ([&] { Settings k = neutral(); k.oversample = 2; k.ceilingDb = 0; return k; }(), sig, sig, sr);
-        double dmax = 0; for (size_t i = 0; i < o.l.size(); ++i) dmax = std::max (dmax, (double) std::fabs (o.l[i] - ref.l[i]));
-        check (dmax < 1e-6, "color: amount 0 changes nothing at all", dmax);
+        for (int type = 0; type < 6; ++type)
+        {
+            Settings off = neutral(); off.colorType = type; off.colorAmt = 0; off.oversample = 2; off.ceilingDb = 0;
+            Run o = runEngine (off, sig, sig, sr), ref = runEngine ([&] { Settings k = neutral(); k.oversample = 2; k.ceilingDb = 0; return k; }(), sig, sig, sr);
+            double dmax = 0; for (size_t i = 0; i < o.l.size(); ++i) dmax = std::max (dmax, (double) std::fabs (o.l[i] - ref.l[i]));
+            char t[96]; std::snprintf (t, sizeof t, "color %d: amount 0 changes nothing at all", type);
+            check (dmax < 1e-6, t, dmax);
+        }
+
+        // Crystalize: sidebands appear around a high tone, and the lows are left alone
+        {
+            const size_t n = 48000;
+            auto hi = sine (6000, 0.2, n, sr), lo = sine (200, 0.3, n, sr);
+            Settings s = neutral(); s.colorType = 4; s.colorAmt = 0.8; s.oversample = 2; s.ceilingDb = 0;
+            Run oh = runEngine (s, hi, hi, sr), ol = runEngine (s, lo, lo, sr);
+            const size_t a = 24000, m = 24000;
+            double re = 0, im = 0, tot = 0;
+            for (size_t i = a; i < a + m; ++i) { re += oh.l[i] * std::cos (2 * kPi * 6000 * (double) i / sr); im += oh.l[i] * std::sin (2 * kPi * 6000 * (double) i / sr); tot += (double) oh.l[i] * oh.l[i]; }
+            const double fund = 2.0 * (re * re + im * im) / ((double) m * (double) m) * (double) m / 2.0;
+            const double side = std::sqrt (std::max (0.0, 1.0 - fund / tot));
+            check (side > 0.2, "crystalize: a high tone grows inharmonic sidebands", side);
+            check (std::fabs (db (rmsOf (ol.l, a, a + m) / rmsOf (lo, a, a + m))) < 0.5, "crystalize: low tones are left alone");
+            bool fin = true; for (float v : oh.l) if (!std::isfinite (v) || std::fabs (v) > 4) fin = false;
+            check (fin, "crystalize: stays finite and bounded");
+        }
+        // Ripple: the sub stays identical on both sides, the bass body is spread
+        {
+            const size_t n = 96000;
+            auto sub = sine (50, 0.3, n, sr), body = sine (250, 0.3, n, sr);
+            Settings s = neutral(); s.colorType = 5; s.colorAmt = 0.8; s.oversample = 2; s.ceilingDb = 0;
+            Run os = runEngine (s, sub, sub, sr), ob = runEngine (s, body, body, sr);
+            double dBody = 0, sr1 = 0, si1 = 0;
+            for (size_t i = 48000; i < n; ++i)
+            {
+                dBody = std::max (dBody, (double) std::fabs (ob.l[i] - ob.r[i]));
+                const double d = (double) os.l[i] - (double) os.r[i];
+                sr1 += d * std::cos (2 * kPi * 50 * (double) i / sr); si1 += d * std::sin (2 * kPi * 50 * (double) i / sr);
+            }
+            const double dSub = 2.0 * std::sqrt (sr1 * sr1 + si1 * si1) / (double) (n - 48000);   // 50 Hz part of L minus R
+            check (dSub < 0.01, "ripple: the 50 Hz sub is identical on both sides", dSub);
+            check (dBody > 0.08, "ripple: a 250 Hz bass body is spread between the sides", dBody);
+            const double lv = db (rmsOf (ob.l, 48000, n) / rmsOf (body, 48000, n));
+            check (std::fabs (lv) < 3.0, "ripple: level stays within 3 dB", lv);
+            bool fin = true; for (float v : ob.l) if (!std::isfinite (v) || std::fabs (v) > 4) fin = false;
+            check (fin, "ripple: stays finite and bounded");
+        }
     }
 
     // 8. sidechain duck

@@ -47,7 +47,7 @@ struct ParamSpec
 };
 
 inline const char* const kModeNames[2] = {"Compress", "Limit"};
-inline const char* const kColorNames[4] = {"Tube", "Tape", "Transformer", "Fold"};
+inline const char* const kColorNames[6] = {"Tube", "Tape", "Transformer", "Fold", "Crystalize", "Ripple"};
 inline const char* const kOsNames[4] = {"1x", "2x", "4x", "8x"};
 inline const char* const kOnOff[2] = {"Off", "On"};
 inline const char* const kMeterWinNames[3] = {"Momentary", "Short-term", "Integrated"};
@@ -74,7 +74,7 @@ inline const std::vector<ParamSpec>& allSpecs()
         add (pOutput, "Output", "Output Gain", Kind::Linear, Fmt::Db, -24, 12, 0, 0, true);
         add (pCeiling, "Ceiling", "Ceiling (true peak)", Kind::Linear, Fmt::Db, -12, 0, -0.3, 0, true);
         add (pColorAmt, "Color", "Color Amount", Kind::Linear, Fmt::Percent, 0, 1, 0, 0, true);
-        add (pColorType, "Color Type", "Color Type", Kind::List, Fmt::None, 0, 3, 0, 4, false, kColorNames);
+        add (pColorType, "Color Type", "Color Type", Kind::List, Fmt::None, 0, 5, 0, 6, false, kColorNames);
         add (pAuto, "Auto Gain", "Auto Gain (loudness match)", Kind::Toggle, Fmt::None, 0, 1, 0, 2, false, kOnOff);
         add (pDelta, "Delta", "Delta (hear what is removed)", Kind::Toggle, Fmt::None, 0, 1, 0, 2, false, kOnOff);
         add (pBypass, "Bypass", "Bypass", Kind::Toggle, Fmt::None, 0, 1, 0, 2, true, kOnOff);

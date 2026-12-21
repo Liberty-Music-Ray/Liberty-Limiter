@@ -35,7 +35,7 @@ unsigned logoColour (float t)
 }
 
 constexpr const char* kLinkUrl = "https://hyperfollow.com/LibertyMusicRay";
-constexpr const char* kVersionLine = "Liberty Music Ray  |  Liberty Limiter 0.2.1  |  VST is a registered trademark of Steinberg Media Technologies GmbH";
+constexpr const char* kVersionLine = "Liberty Music Ray  |  Liberty Limiter 0.3.0  |  VST is a registered trademark of Steinberg Media Technologies GmbH";
 
 enum Action
 {
@@ -828,16 +828,16 @@ void LimUi::drawColorPanel (Canvas& c)
     const Rect r { 424, 470, 300, 134 };
     panel (c, r, "COLOR");
     const int type = plainInt (lim::pColorType);
-    for (int i = 0; i < 4; ++i)
+    for (int i = 0; i < 6; ++i)
     {
-        const Rect cr { r.x + 10 + (i % 2) * 74.0f, r.y + 38 + (i / 2) * 34.0f, 70, 28 };
+        const Rect cr { r.x + 10 + (i % 2) * 100.0f, r.y + 36 + (i / 2) * 30.0f, 96, 26 };
         const bool on = type == i;
         c.fillRect (cr.x, cr.y, cr.w, cr.h, 7, on ? MAGENTA : BODY, on ? 0.25f : 1.0f);
         c.strokeRect (cr.x + .5f, cr.y + .5f, cr.w - 1, cr.h - 1, 7, 1, on ? MAGENTA : EDGE);
         c.text (lim::kColorNames[i], cr.x, cr.y, cr.w, cr.h, 11, on, Align::Center, on ? 0xFFFFFF : 0xB8B2C6);
         addHit (cr, kSet, lim::pColorType, i);
     }
-    knob (c, r.x + 226, r.y + 82, lim::pColorAmt, "AMOUNT", false, MAGENTA);
+    knob (c, r.x + 244, r.y + 82, lim::pColorAmt, "AMOUNT", false, MAGENTA);
 }
 
 // Sidechain duck: another track's level (the kick, say) pulls chosen bands down.
