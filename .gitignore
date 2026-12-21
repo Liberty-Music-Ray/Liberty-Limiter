@@ -1,0 +1,7 @@
+build/
+*.user
+.vs/
+Liberty Limiter/repo/plugins/Limiter/tests/dsp_test
+Liberty Limiter/repo/plugins/Limiter/tests/presets_test
+Liberty Limiter/repo/plugins/Limiter/tests/ui_preview
+Liberty Limiter/repo/plugins/Limiter/tests/preview/

@@ -1,0 +1,44 @@
+{
+  "Name": "LibertyLimiter",
+  "Version": "0.2.1",
+  "Factory Info": {
+    "Vendor": "Liberty Music Ray",
+    "URL": "https://hyperfollow.com/LibertyMusicRay",
+    "E-Mail": "",
+    "Flags": {
+      "Unicode": true,
+      "Classes Discardable": false,
+      "Component Non Discardable": false,
+    },
+  },
+  "Classes": [
+    {
+      "CID": "4C494245525459455100000250524F43",
+      "Category": "Audio Module Class",
+      "Name": "Liberty Limiter",
+      "Vendor": "Liberty Music Ray",
+      "Version": "0.2.1",
+      "SDKVersion": "VST 3.8.1",
+      "Sub Categories": [
+        "Fx",
+        "Dynamics",
+      ],
+      "Class Flags": 1,
+      "Cardinality": 2147483647,
+      "Snapshots": [
+      ],
+    },
+    {
+      "CID": "4C4942455254594551000002434F4E54",
+      "Category": "Component Controller Class",
+      "Name": "Liberty Limiter Controller",
+      "Vendor": "Liberty Music Ray",
+      "Version": "0.2.1",
+      "SDKVersion": "VST 3.8.1",
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": [
+      ],
+    },
+  ],
+}
