@@ -12,6 +12,8 @@ A free limiter plugin (VST3, Windows) made for bass music: an optical-style sque
 
 Music, presets and more from Liberty Music Ray: <https://hyperfollow.com/LibertyMusicRay>
 
+Questions, bug reports or collaboration: libertymediaart@gmail.com (or open an issue here).
+
 ## Get just the plugin
 
 You do not need the source code. The finished plugin is in the folder [`Liberty Limiter/VST`](Liberty%20Limiter/VST).
