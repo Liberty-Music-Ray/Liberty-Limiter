@@ -1,15 +1,8 @@
 # Changelog
 
-## 0.3.0 (beta)
+## 1.0.0
 
-- New color: **Crystalize**, a metallic shimmer for the highs (drifting ring modulation plus a tiny resonating delay).
-- New color: **Ripple**, which spreads the bass body (about 130 Hz to 1.4 kHz) around the stereo field with a slowly moving delay and adds harmonics of the sub so the bass is heard on small speakers. Everything below about 100 Hz stays identical on both sides.
-- Two new factory presets (Wide Bass Room, Crystal Top). 16 in total.
-- The Color Type parameter now has six choices. A color type saved in a project or preset with an older version may come back as a different one.
-
-## 0.2.1 (beta)
-
-First build. Tested by the author in Ableton Live 12 on Windows.
+First release. Tested by the author in Ableton Live 12 on Windows.
 
 - Optical squeeze limiter (Compress or Limit) into a look-ahead true-peak ceiling.
 - Optional 4-band mode, split at 50 / 100 / 250 Hz by default. Drag the split lines in the graph.

@@ -4,11 +4,11 @@
 
 A free limiter plugin (VST3, Windows) made for bass music: an optical-style squeeze into a true-peak ceiling, optional four-band mode, a sidechain duck for kick-and-bass work, and four colors. Clean neon window with a before/after spectrum and loudness meters.
 
-> **Beta.** Tested in Ableton Live 12 on Windows. Other hosts should work but are untested. Please report what you find.
+> Tested in Ableton Live 12 on Windows. Other hosts should work but are untested. Please report what you find.
 
 ![Liberty Limiter window](images/liberty-limiter-window.png)
 
-**[Download Liberty Limiter 0.3.0 (Windows VST3, zip)](https://github.com/Liberty-Music-Ray/Liberty-Limiter/raw/main/LibertyLimiter-0.3.0-Windows-VST3.zip)**: unzip it and follow `INSTALL.txt` inside.
+**[Download Liberty Limiter 1.0.0 (Windows VST3, zip)](https://github.com/Liberty-Music-Ray/Liberty-Limiter/raw/main/LibertyLimiter-1.0.0-Windows-VST3.zip)**: unzip it and follow `INSTALL.txt` inside.
 
 Music, presets and more from Liberty Music Ray: <https://hyperfollow.com/LibertyMusicRay>
 

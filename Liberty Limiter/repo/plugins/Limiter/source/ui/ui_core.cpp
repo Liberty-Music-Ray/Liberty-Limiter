@@ -35,7 +35,7 @@ unsigned logoColour (float t)
 }
 
 constexpr const char* kLinkUrl = "https://hyperfollow.com/LibertyMusicRay";
-constexpr const char* kVersionLine = "Liberty Music Ray  |  Liberty Limiter 0.3.0  |  VST is a registered trademark of Steinberg Media Technologies GmbH";
+constexpr const char* kVersionLine = "Liberty Music Ray  |  Liberty Limiter 1.0.0  |  VST is a registered trademark of Steinberg Media Technologies GmbH";
 
 enum Action
 {
